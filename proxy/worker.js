@@ -57,7 +57,7 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     // A plain visit (address bar or Cloudflare preview) is a health check: answer it from anywhere.
     if (request.method === "GET") {
-      return reply(200, { ok: true, service: "northgate-ai-proxy", keySet: !!env.ANTHROPIC_API_KEY, passcodeSet: !!env.DEMO_PASSCODE });
+      return reply(200, { ok: true, service: "northgate-ai-proxy", model: MODEL, keySet: !!env.ANTHROPIC_API_KEY, passcodeSet: !!env.DEMO_PASSCODE });
     }
     if (!originOk) return reply(403, { error: "This site isn't allowed to use the proxy." });
     if (request.method !== "POST") return reply(405, { error: "Use POST." });
