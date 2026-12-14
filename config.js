@@ -4,5 +4,5 @@
 // for example "https://northgate-ai.yourname.workers.dev".
 // Leave it empty to run without live AI.
 window.NG_AI_CONFIG = {
-  proxyUrl: "",
+  proxyUrl: "https://northgate-ai.shammy-noor.workers.dev",
 };
