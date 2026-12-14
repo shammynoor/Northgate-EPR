@@ -24,7 +24,7 @@ Click the **NG EPR** logo in the top left for a guided walkthrough of the main f
 
 The app was built as a Claude artifact. On claude.ai it uses Claude for live AI and dictation. Opened anywhere else, such as GitHub Pages or a local file:
 
-- **Live AI is unavailable.** The scribe uses pre-written demo drafts for its sample consultations, and AI summaries and voice actions report that AI isn't available.
+- **Live AI needs a proxy.** Out of the box, the scribe uses pre-written demo drafts and other AI features report that AI isn't available. To turn on live AI, set up the small proxy described in [SETUP-AI.md](SETUP-AI.md) and put its address in `config.js`. Viewers then enter a demo passcode.
 - **Dictation uses the browser's speech recognition.** This works in Chrome or Edge after you allow the microphone.
 - **Changes are saved only in your own browser** (local storage). The data resets per browser.
 
