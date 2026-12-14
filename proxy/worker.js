@@ -54,8 +54,11 @@ export default {
       });
 
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+    // A plain visit (address bar or Cloudflare preview) is a health check: answer it from anywhere.
+    if (request.method === "GET") {
+      return reply(200, { ok: true, service: "northgate-ai-proxy", keySet: !!env.ANTHROPIC_API_KEY, passcodeSet: !!env.DEMO_PASSCODE });
+    }
     if (!originOk) return reply(403, { error: "This site isn't allowed to use the proxy." });
-    if (request.method === "GET") return reply(200, { ok: true, service: "northgate-ai-proxy" });
     if (request.method !== "POST") return reply(405, { error: "Use POST." });
     if (!env.ANTHROPIC_API_KEY) return reply(500, { error: "The proxy has no API key set." });
     if (env.DEMO_PASSCODE && !sameText(request.headers.get("x-demo-passcode"), env.DEMO_PASSCODE)) {
