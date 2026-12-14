@@ -8,17 +8,18 @@
 //   ANTHROPIC_API_KEY  (secret, required)  your key from console.anthropic.com
 //   DEMO_PASSCODE      (secret, recommended) passcode viewers must enter
 //   ALLOWED_ORIGINS    (text, recommended)  e.g. https://shammynoor.github.io
-//   MODEL_DEFAULT      (text, optional)     default: claude-sonnet-5-5
-//   MODEL_QUICK        (text, optional)     default: claude-haiku-5-5
 //   MAX_PROMPT_CHARS   (text, optional)     default: 200000
 //
 // Optional: a Cloudflare rate-limiting binding named LIMITER caps requests
 // per visitor. Without it, the passcode and your Anthropic spend limit are
 // the safeguards.
 
+// Every request uses Claude Haiku, the lowest-cost Claude model, to keep the
+// public demo cheap. This is fixed here on purpose: no setting can change it.
+const MODEL = "claude-haiku-5-5";
 const TIERS = {
-  default: { env: "MODEL_DEFAULT", model: "claude-sonnet-5-5", maxTokens: 8000 },
-  quick: { env: "MODEL_QUICK", model: "claude-haiku-5-5", maxTokens: 2000 },
+  default: { maxTokens: 8000 },
+  quick: { maxTokens: 2000 },
 };
 
 function sameText(a, b) {
@@ -90,7 +91,7 @@ export default {
         "content-type": "application/json",
       },
       body: JSON.stringify({
-        model: env[tier.env] || tier.model,
+        model: MODEL,
         max_tokens: tier.maxTokens,
         stream: true,
         messages: [{ role: "user", content: prompt }],

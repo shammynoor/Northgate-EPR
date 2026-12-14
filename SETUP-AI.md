@@ -27,7 +27,7 @@ You'll need about 20–30 minutes, an Anthropic API account (pay as you go) and 
    Deploy again if asked.
 5. Copy the Worker's address, which looks like `https://northgate-ai.<your-name>.workers.dev`. Opening it in a browser should show `{"ok":true,...}`.
 
-Optional settings: `MODEL_DEFAULT` and `MODEL_QUICK` choose the Claude models (defaults `claude-sonnet-5-5` and `claude-haiku-5-5`).
+Every AI request uses Claude Haiku (`claude-haiku-5-5`), the lowest-cost Claude model. This is fixed in `worker.js`, so no Cloudflare setting can change it.
 
 ## 3. Point the app at the proxy
 
