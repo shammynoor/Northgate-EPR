@@ -80,7 +80,10 @@
   async function sample(prompt, opts) {
     opts = opts || {};
     var onText = typeof opts.onText === "function" ? opts.onText : function () {};
-    var tier = opts.modelTier === "quick" ? "quick" : "default";
+    // Always ask the proxy for the larger reply allowance. The model is Haiku either way;
+    // with the small "quick" allowance, long record summaries could use up the whole
+    // allowance before any text came back, leaving an empty answer.
+    var tier = "default";
     var pass = stored() || (await askPasscode(false));
     if (!pass) throw fail("Live AI needs the demo passcode.", "unavailable");
 
@@ -107,11 +110,11 @@
     // Read the Claude streaming reply (server-sent events) and pass the growing text on.
     var reader = res.body.getReader();
     var dec = new TextDecoder();
-    var buf = "", text = "";
+    var buf = "", text = "", stop = "";
     for (;;) {
       var r = await reader.read();
-      if (r.done) break;
-      buf += dec.decode(r.value, { stream: true });
+      if (r.done) buf += "\n\n";
+      else buf += dec.decode(r.value, { stream: true });
       var parts = buf.split(/\r?\n\r?\n/);
       buf = parts.pop();
       for (var i = 0; i < parts.length; i++) {
@@ -123,12 +126,23 @@
         if (ev.type === "content_block_delta" && ev.delta && typeof ev.delta.text === "string") {
           text += ev.delta.text;
           try { onText({ text: text }); } catch (e) {}
+        } else if (ev.type === "message_delta" && ev.delta && ev.delta.stop_reason) {
+          stop = ev.delta.stop_reason;
         } else if (ev.type === "error") {
           throw fail((ev.error && ev.error.message) || "The AI stopped with an error.");
         }
       }
+      if (r.done) break;
     }
-    return { text: text };
+    if (!text.trim()) {
+      throw fail(
+        stop === "max_tokens" ? "The AI ran out of room before it started writing. Try again." :
+        stop === "refusal" ? "The AI declined to answer this request." :
+        "The AI sent back an empty answer" + (stop ? " (" + stop + ")" : "") + ". Try again.",
+        "empty"
+      );
+    }
+    return { text: text, truncated: stop === "max_tokens" };
   }
 
   window.claude = {
