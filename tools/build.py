@@ -2,12 +2,13 @@
 
 Usage: python3 tools/build.py path/to/artifact.html [index.html]
 
-Adds two script tags at the very top of <head> so that, outside Claude,
-config.js and ng-ai-proxy.js load before the app. The app itself is unchanged.
+Adds a robots meta tag (keeps the demo out of search engines) and two script
+tags at the very top of <head> so that, outside Claude, config.js and
+ng-ai-proxy.js load before the app. The app itself is unchanged.
 """
 import sys
 
-TAGS = '<script src="config.js"></script><script src="ng-ai-proxy.js"></script>'
+TAGS = '<meta name="robots" content="noindex, nofollow, noarchive"><script src="config.js"></script><script src="ng-ai-proxy.js"></script>'
 ANCHOR = "<meta charset=utf8>"
 
 
