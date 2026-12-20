@@ -100,6 +100,107 @@ window.ngSignOut=function(){try{sessionStorage.removeItem("ng-cis-ok")}catch(e){
 if(skip){ov.style.display="none"}else{s1()}
 })();
 </script>
+<style>
+#nglp{position:fixed;inset:0;z-index:100001;overflow:auto;background:#e9edf2;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1f2933;transition:opacity .4s}
+#nglp.out{opacity:0;pointer-events:none}
+#nglp .wrap{max-width:1080px;margin:0 auto;padding:28px 24px 40px;display:grid;gap:16px}
+#nglp .top{background:radial-gradient(120% 90% at 100% 0%,rgba(95,208,195,.22),transparent 60%),linear-gradient(160deg,#0f2a44 0%,#163d63 60%,#1b4d8f 100%);color:#fff;border-radius:18px;padding:40px 32px 34px;text-align:center;box-shadow:0 14px 36px rgba(15,42,68,.28)}
+#nglp .logo{display:inline-flex;align-items:center;gap:12px}
+#nglp .logo b{display:block;font-size:30px;font-weight:800;letter-spacing:-.01em;line-height:1}
+#nglp .logo small{display:block;font-size:11px;font-weight:700;letter-spacing:.22em;color:#7cc4ff;margin-top:5px;text-align:left}
+#nglp h1{font-size:clamp(26px,3.6vw,40px);line-height:1.15;font-weight:800;margin:26px 0 0;letter-spacing:-.01em}
+#nglp .l2{font-size:clamp(18px,2.2vw,24px);color:#c5d6ea;margin:14px 0 0;opacity:0;animation:nglpIn .7s ease-out 1s forwards}
+#nglp .l3{font-size:clamp(20px,2.6vw,28px);font-weight:800;color:#ffd166;margin:4px 0 0;opacity:0;animation:nglpIn .7s ease-out 1.9s forwards}
+#nglp .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px;opacity:0;animation:nglpIn .7s ease-out 2.6s forwards}
+#nglp .btns button{height:46px;padding:0 22px;border-radius:10px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+#nglp .go{background:#5fd0c3;color:#0b2a3a;border:0}
+#nglp .go:hover{background:#7fe0d5}
+#nglp .demo{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}
+#nglp .demo:hover{background:rgba(255,255,255,.1)}
+#nglp button:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+@keyframes nglpIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#nglp .sec{background:#fff;border:1px solid #d6dde6;border-radius:16px;padding:26px 28px;box-shadow:0 2px 6px rgba(16,24,40,.06)}
+#nglp .low{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;align-items:center}
+#nglp h2{margin:0;font-size:24px;line-height:1.25;font-weight:800;color:#0f2440}
+#nglp .low p{margin:10px 0 0;font-size:15.5px;color:#475569;line-height:1.55}
+#nglp .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin-top:18px}
+#nglp .it{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#475569;line-height:1.45}
+#nglp .it b{display:block;color:#0f2440;font-size:15px;margin-bottom:2px}
+#nglp .ic{flex:none;width:34px;height:34px;border-radius:9px;background:#e8f1fb;color:#1b4d8f;display:flex;align-items:center;justify-content:center}
+#nglp .phones{display:flex;gap:22px;justify-content:center;align-items:flex-end}
+#nglp .new{animation:nglpGlow 6s ease-in-out infinite}
+@keyframes nglpGlow{0%,30%{transform:scale(.95);opacity:.65}50%,95%{transform:scale(1);opacity:1}100%{transform:scale(.95);opacity:.65}}
+#nglp .row{animation:nglpRow 6s ease-out infinite;opacity:0}
+@keyframes nglpRow{0%,45%{opacity:0;transform:translateX(-6px)}55%,95%{opacity:1;transform:none}100%{opacity:0}}
+#nglp .roles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:18px}
+#nglp .rl{border:1px solid #e3e8ef;border-radius:12px;padding:16px 10px;background:#f7f9fb;text-align:center}
+#nglp .rl .ic{margin:0 auto}
+#nglp .rl b{display:block;font-size:14px;color:#0f2440;margin-top:8px}
+#nglp .rl span{display:flex;justify-content:center;align-items:center;gap:5px;margin-top:6px;font-size:13px;font-weight:600;color:#027a48}
+#nglp .tick{opacity:0;animation:nglpTick 7s ease-out infinite}
+@keyframes nglpTick{0%,20%{opacity:0;transform:scale(.6)}28%,92%{opacity:1;transform:none}100%{opacity:0}}
+#nglp .fine{text-align:center;font-size:12.5px;color:#64748b}
+@media (max-width:900px){#nglp .low{grid-template-columns:1fr}#nglp .roles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){#nglp .g2{grid-template-columns:1fr}#nglp .roles{grid-template-columns:repeat(2,minmax(0,1fr))}#nglp .top{padding:30px 18px}}
+@media (prefers-reduced-motion:reduce){#nglp *{animation:none!important;opacity:1!important;transform:none!important}}
+</style>
+<div id="nglp" role="dialog" aria-modal="true" aria-labelledby="nglp-h">
+<div class="wrap">
+<section class="top">
+<div class="logo" role="img" aria-label="Lumen Sandbox"><svg width="54" height="54" viewBox="0 0 38 38" aria-hidden="true"><rect x="3" y="3" width="32" height="32" rx="9" fill="none" stroke="#7cc4ff" stroke-width="2.2" stroke-dasharray="5 4"/><path d="M14 11v16h11" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="12" r="3" fill="#7cc4ff"/></svg><span><b>Lumen</b><small>SANDBOX</small></span></div>
+<h1 id="nglp-h">Your EPR is over a decade out of date.<br>It's holding your practice back.</h1>
+<p class="l2">Switching is easy.</p>
+<p class="l3">And it changes everything.</p>
+<div class="btns"><button type="button" class="go" data-a="go">Explore Lumen Sandbox</button><button type="button" class="demo" data-a="demo">Watch the 2-minute demo</button></div>
+</section>
+<section class="sec low">
+<div class="phones" role="img" aria-label="A 2009 phone with a small screen and physical keypad beside a larger modern phone showing Lumen">
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+<svg width="74" height="140" viewBox="0 0 64 122" aria-hidden="true"><rect x="2" y="2" width="60" height="118" rx="10" fill="#6e7378" stroke="#55595d" stroke-width="1.5"/><rect x="10" y="12" width="44" height="34" rx="2" fill="#9aa59b"/><rect x="14" y="18" width="24" height="3" fill="#6b746c"/><rect x="14" y="25" width="34" height="3" fill="#6b746c"/><rect x="14" y="32" width="18" height="3" fill="#6b746c"/><g fill="#55595d"><rect x="10" y="52" width="14" height="6" rx="3"/><rect x="40" y="52" width="14" height="6" rx="3"/><circle cx="32" cy="55" r="4"/></g><g fill="#888d92"><rect x="9" y="64" width="13" height="9" rx="3"/><rect x="25.5" y="64" width="13" height="9" rx="3"/><rect x="42" y="64" width="13" height="9" rx="3"/><rect x="9" y="76" width="13" height="9" rx="3"/><rect x="25.5" y="76" width="13" height="9" rx="3"/><rect x="42" y="76" width="13" height="9" rx="3"/><rect x="9" y="88" width="13" height="9" rx="3"/><rect x="25.5" y="88" width="13" height="9" rx="3"/><rect x="42" y="88" width="13" height="9" rx="3"/><rect x="9" y="100" width="13" height="9" rx="3"/><rect x="25.5" y="100" width="13" height="9" rx="3"/><rect x="42" y="100" width="13" height="9" rx="3"/></g></svg>
+<span style="font-size:12px;color:#64748b;font-weight:600">2009</span></div>
+<div class="new" style="width:134px;height:250px;background:#0f2a44;border-radius:20px;padding:14px 12px;display:flex;flex-direction:column;gap:8px;color:#fff;align-items:center;border:2px solid #23415f;box-shadow:0 12px 28px rgba(15,42,68,.25)">
+<div style="width:38px;height:4px;background:#2f4256;border-radius:99px;margin-bottom:2px"></div>
+<div style="width:100%;height:16px;background:#343d48;border-radius:4px"></div>
+<div class="row" style="width:100%;height:14px;background:#5dcaa5;border-radius:4px"></div>
+<div class="row" style="animation-delay:.3s;width:100%;height:14px;background:#7cc4ff;border-radius:4px"></div>
+<div class="row" style="animation-delay:.6s;width:100%;height:14px;background:#ffd166;border-radius:4px"></div>
+<div class="row" style="animation-delay:.9s;width:100%;height:14px;background:#afa9ec;border-radius:4px"></div>
+<div class="row" style="animation-delay:1.2s;width:100%;height:14px;background:#f0997b;border-radius:4px"></div>
+<span style="margin-top:auto;font-weight:700;font-size:14px">Lumen</span></div></div>
+<div>
+<h2>You wouldn't run your life on a 2009 phone.<br>Why run your practice on a 2009 record?</h2>
+<p>Medicine, the NHS and AI have moved on. Most clinical systems haven't. Lumen is built by GPs, around how general practice works today.</p>
+<div class="g2">
+<div class="it"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></span><div><b>The consultation finishes itself</b>Notes, codes, prescriptions, referrals and fit notes drafted as you talk. You approve.</div></div>
+<div class="it"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>One record, one timeline</b>Consultations, results, letters and prescriptions in one story.</div></div>
+<div class="it"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>A safety net built in</b>Missed actions and red flags caught before you save.</div></div>
+<div class="it"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></span><div><b>AI insight on every problem and medicine</b>Right-click for a summary, monitoring and next steps.</div></div>
+</div></div></section>
+<section class="sec">
+<h2>An extra pair of hands in every team.</h2>
+<div class="roles">
+<div class="rl"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><b>Medical secretary</b><span><svg class="tick" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Referrals done</span></div>
+<div class="rl"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M4 13l2-8h12l2 8v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg></span><b>Document workflow</b><span><svg class="tick" style="animation-delay:.4s" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Letters actioned</span></div>
+<div class="rl"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><b>Reception and triage</b><span><svg class="tick" style="animation-delay:.8s" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Requests sorted</span></div>
+<div class="rl"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-45 12 12.5)"/><path d="M9.5 9.5l5 5"/></svg></span><b>Prescriptions clerk</b><span><svg class="tick" style="animation-delay:1.2s" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Repeats checked</span></div>
+<div class="rl"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/><path d="M10 16l2 2 3-3"/></svg></span><b>Recalls and QOF</b><span><svg class="tick" style="animation-delay:1.6s" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Invites sent</span></div>
+<div class="rl"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><b>Business admin</b><span><svg class="tick" style="animation-delay:2s" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Reports ready</span></div>
+</div></section>
+<div class="fine">A working prototype. All patients, staff and practices are fictional.</div>
+</div></div>
+<script>
+(function(){
+var lp=document.getElementById("nglp");if(!lp)return;
+function hide(){lp.classList.add("out");setTimeout(function(){lp.style.display="none"},420)}
+lp.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-a]");if(!b)return;
+if(b.dataset.a==="go"){hide()}
+else if(b.dataset.a==="demo"){try{sessionStorage.setItem("ng-cis-ok","1")}catch(x){}var cis=document.getElementById("ngcis");cis&&(cis.style.display="none");hide();
+var tries=0;(function go(){if(window.__ngPlayDemo&&document.querySelector("[data-ng=demobtn]")){window.__ngPlayDemo("scribe")}else if(tries++<80){setTimeout(go,150)}})()}});
+window.ngShowLanding=function(){lp.style.display="";lp.classList.remove("out");lp.scrollTop=0};
+setTimeout(function(){var g=lp.querySelector(".go");g&&g.focus({preventScroll:true})},2700);
+})();
+</script>
+
 
 <title>Lumen Sandbox</title>
 <meta name="claude:search" content="A demonstration-only electronic patient record for NHS general practice in England, in the style of EMIS or SystmOne. Browse 100 fictional patients, use a ten-minute-slot appointment book, prescribe with safety checks, file results and letters, run population searches, and record consultations with a simulated AI scribe that proposes notes, codes, orders and messages for approval. No real data or live NHS connections.">
@@ -3889,6 +3990,7 @@ async function ngTType(el,txt){if(!el)return;el.focus();let cur="";for(let ch of
 function ngTPid(first,last){try{let d=window.__ngDB,p=d&&d.patients.find(q=>q.first===first&&q.last===last);return p?p.id:d&&d.patients[0]&&d.patients[0].id}catch(x){return null}}
 async function ngTStep(s){if(ngTour.stop)throw"stop";s.do&&(await s.do());if(s.silent)return;let el=null;if(s.pick)el=await ngTWait(s.pick,s.wait||8000);else if(s.sel)el=await ngTWait(()=>ngTQ(s.sel,s.txt),s.wait||8000);await ngTScroll(el);await ngTSleep(120);(s.sel||s.pick)&&!el&&console.warn("NGTOUR-MISS",s.text.slice(0,50));ngTour.n++;ngTour.set({text:s.text,el,i:ngTour.n,busy:!1,left:0});if(s.until){ngTour.set({busy:!0});let ub=ngTour.click?ngTBlock():null;try{await ngTWait(s.until,s.untilMs||60000)}finally{ub&&ub()}ngTour.set({busy:!1});await ngTSleep(400)}else if(ngTour.click){ngTour.set({wait:el?"el":"next"});setTimeout(()=>ngTScroll(el),700);await ngTClickGate(el);ngTour.set({wait:null})}else await ngTGate(s.dwell||Math.min(9000,2600+s.text.length*38));s.then&&(await s.then(el))}
 async function ngTRun(D){if(ngTour.st)return;ngTour.click=!!D.click;ngTour.noai=!!D.noai;ngTour.stop=!1;ngTour.paused=!1;ngTour.skip=!1;ngTour.n=0;ngTour.set({title:D.title,total:D.steps.reduce((n,s)=>n+(s.expand?s.est||0:s.silent?0:1),0),i:0,text:"",el:null});try{let Q=[...D.steps];while(Q.length){let s=Q.shift();if(s.expand){if(ngTour.stop)throw"stop";let X=(await s.expand())||[];Q.unshift(...X);ngTour.set({total:ngTour.st.total+X.filter(x=>!x.silent).length-(s.est||0)});continue}await ngTStep(s)}}catch(x){x!=="stop"&&console.warn("tour",x)}D.cleanup&&D.cleanup();ngTour.click=!1;ngTour.noai=!1;ngTour.set(null)}
+window.__ngPlayDemo=id=>{let D=NG_DEMOS.find(d=>d.id===id);D&&ngTRun(D)};
 function NgTourHost(){let h=Va.createElement,[st,ss]=Va.useState(null),[,tick]=Va.useState(0);Va.useEffect(()=>{let f=v=>ss(v?{...v}:null);ngTour.ls.add(f);let k=e=>{ngTour.st&&e.key==="Escape"&&(ngTour.stop=!0)};document.addEventListener("keydown",k);return()=>{ngTour.ls.delete(f);document.removeEventListener("keydown",k)}},[]);Va.useEffect(()=>{if(!st)return;let iv=setInterval(()=>tick(x=>x+1),120);return()=>clearInterval(iv)},[!!st]);if(!st)return null;let el=st.el&&st.el.isConnected?st.el:null,r=el?el.getBoundingClientRect():null,pad=6,pct=st.dur?100-Math.round((ngTour.st&&ngTour.st.left||0)/st.dur*100):0,btn=(t,on,pri)=>h("button",{type:"button",onClick:on,style:{height:32,padding:"0 12px",borderRadius:8,border:pri?"none":"1px solid rgba(255,255,255,.35)",background:pri?"#5fd0c3":"transparent",color:pri?"#0b2a3a":"#fff",fontSize:13,fontWeight:700,cursor:"pointer"}},t);return h(Va.Fragment,null,r?h("div",{"aria-hidden":"true",style:{position:"fixed",left:r.left-pad,top:r.top-pad,width:r.width+pad*2,height:r.height+pad*2,borderRadius:10,boxShadow:(st.nudge&&Date.now()-st.nudge<900?"0 0 0 5px #ffd166":"0 0 0 3px #5fd0c3")+", 0 0 0 9999px rgba(10,20,35,.42)",pointerEvents:"none",zIndex:2000,transition:"left .25s,top .25s,width .25s,height .25s"}}):h("div",{"aria-hidden":"true",style:{position:"fixed",inset:0,background:"rgba(10,20,35,.25)",pointerEvents:"none",zIndex:2000}}),h("div",{role:"dialog","aria-live":"polite","aria-label":"Demonstration","data-ng":"tourcard",style:{position:"fixed",left:"50%",transform:"translateX(-50%)",bottom:r&&r.top+90>innerHeight-226?void 0:22,top:r&&r.top+90>innerHeight-226?22:void 0,width:"min(560px,calc(100vw - 120px))",zIndex:2001,background:"#0f2a44",color:"#fff",borderRadius:14,boxShadow:"0 16px 40px rgba(0,0,0,.35)",padding:"14px 16px 12px",display:"grid",gap:10}},h("div",{style:{display:"flex",alignItems:"center",gap:8}},h(H,{n:"play",s:14}),h("b",{style:{fontSize:13.5,letterSpacing:".02em"}},st.title),h("span",{style:{marginLeft:"auto",fontSize:12,opacity:.75}},`Step ${Math.max(1,st.i)} of ${st.total}`)),h("div",{style:{fontSize:15.5,lineHeight:1.5,minHeight:24}},st.text||"Getting ready\u2026",st.busy&&h("span",{className:"ng-ambspin",style:{marginLeft:8,verticalAlign:"-2px"}})),st.wait&&h("div",{"data-ng":"tourhint",style:{fontSize:13,fontWeight:700,color:st.nudge&&Date.now()-st.nudge<900?"#ffd166":"#5fd0c3",display:"flex",alignItems:"center",gap:6}},st.wait==="el"?"Click the highlighted area to continue":"Press Next to continue"),h("div",{style:{height:3,borderRadius:99,background:"rgba(255,255,255,.18)"}},h("div",{style:{height:3,borderRadius:99,background:"#5fd0c3",width:(st.busy?100:pct)+"%",opacity:st.busy?.35:1}})),h("div",{style:{display:"flex",gap:8,alignItems:"center"}},ngTour.click?null:btn(ngTour.paused?"Resume":"Pause",()=>{ngTour.paused=!ngTour.paused;tick(x=>x+1)}),btn("Next",()=>{ngTour.skip=!0},!0),h("span",{style:{flex:1}}),btn("Exit demo",()=>{ngTour.stop=!0}))))}
 var ngTGo=(pg,o)=>window.__ngNav&&window.__ngNav(pg,o||{}),ngTClick=(sel,txt)=>{let e=ngTQ(sel,txt);e&&e.click();return e},ngTModal=t=>()=>{let e=ngTQ("div,h2,h3,span,b",t);if(!e)return null;let x=e;for(let k=0;k<12&&x;k++){let cs=getComputedStyle(x);if(x.getBoundingClientRect().width>400&&(cs.position==="fixed"||cs.borderRadius!=="0px")&&x.getBoundingClientRect().height>200)return x;x=x.parentElement}return e},
 ngDEMO_PT=()=>ngTPid("Gwen","Testwell"),ngTCtx=el=>{if(!el)return;let r=el.getBoundingClientRect();el.dispatchEvent(new MouseEvent("contextmenu",{bubbles:!0,cancelable:!0,clientX:r.left+r.width/2,clientY:r.top+r.height/2,button:2}))},ngTAIP=()=>{let d=document.querySelector('[role=dialog][aria-label^="AI assistance"]');return d&&ngTVis(d)?d:null},
