@@ -1,4 +1,6 @@
-# Northgate EPR
+# Lumen Sandbox
+
+_Formerly Northgate EPR._
 
 A working prototype of an AI-native GP electronic patient record (EPR) for UK general practice, with an AI scribe built into the record.
 
@@ -9,7 +11,7 @@ A working prototype of an AI-native GP electronic patient record (EPR) for UK ge
 - **Online:** if GitHub Pages is turned on for this repository, open the Pages address (Settings → Pages).
 - **Locally:** download `index.html` and open it in Chrome or Edge. No install or server is needed.
 
-Click the **NG EPR** logo in the top left for a guided walkthrough of the main features.
+Click the **Lumen Sandbox** logo in the top left for a guided walkthrough of the main features.
 
 ## What's in the demo
 

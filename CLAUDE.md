@@ -1,6 +1,6 @@
-# Northgate EPR: notes for Claude Code
+# Lumen Sandbox (formerly Northgate EPR): notes for Claude Code
 
-Northgate is a **front-end prototype and demo** of an AI-native GP electronic patient record for UK general practice. It is a design reference and sales demo, not the production system. The production rebuild is a separate project, **Lumen** (its own repository).
+Lumen Sandbox is a **front-end prototype and demo** of an AI-native GP electronic patient record for UK general practice. It is a design reference and sales demo, not the production system. The production rebuild is a separate project, **Lumen** (its own repository). The fictional practice in the data is still called "Northgate Surgery".
 
 Owner: Dr Shammy Noor (GP and Clinical Safety Officer). All patients, clinicians and practices are fictional.
 
@@ -27,5 +27,5 @@ Owner: Dr Shammy Noor (GP and Clinical Safety Officer). All patients, clinicians
 
 ## Checking a change
 1. `python3 tools/check.py` must print `syntax OK`.
-2. Open `index.html` in Chrome (or with Playwright) and exercise the changed screen. The guided demos (NG EPR logo, top left) cover scribe, timeline, problem/medicine context, actions and pre-consultation history.
+2. Open `index.html` in Chrome (or with Playwright) and exercise the changed screen. The guided demos (Demo button, top left) cover scribe, timeline, problem/medicine context, actions and pre-consultation history.
 3. Check the browser console for errors.

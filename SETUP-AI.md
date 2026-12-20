@@ -1,6 +1,6 @@
 # Turning on live AI for the GitHub copy
 
-Inside Claude, Northgate EPR gets its AI from Claude itself. The GitHub Pages copy can't do that, so it sends AI requests to a small proxy that you run. The proxy holds your Anthropic API key, so the key never appears in the public web page. Viewers enter a demo passcode before they can use AI.
+Inside Claude, Lumen Sandbox gets its AI from Claude itself. The GitHub Pages copy can't do that, so it sends AI requests to a small proxy that you run. The proxy holds your Anthropic API key, so the key never appears in the public web page. Viewers enter a demo passcode before they can use AI.
 
 You'll need about 20–30 minutes, an Anthropic API account (pay as you go) and a free Cloudflare account. Menu names on these sites change from time to time, so the steps below may not match word for word.
 
