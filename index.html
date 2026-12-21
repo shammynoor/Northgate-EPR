@@ -2401,7 +2401,24 @@ return{pt:np,A:A}}
 var npts=db.patients.map(function(p){if(!SEL[p.id])return p;var b=build(p);["consults","results","docs","invs","rads","referrals","obs"].forEach(function(k){out[k]=out[k].concat(b.A[k])});return b.pt});
 return Object.assign({},db,out,{patients:npts,ngDet1:!0,ngDet2:!!ALL||!!db.ngDet2,audit:[{id:"aud-det1",at:new Date().toISOString(),user:"System",text:"Detailed linked histories added for 50 patients (marked * after the surname)"}].concat(db.audit||[])})}catch(x){try{console.warn("ngDetail failed",x)}catch(y){}return db}}
 
-function ngDetailL(db){return ng2WW(ngLife(ngDetail(db)))}
+function ngApTop(db){try{if(!db||!Array.isArray(db.appts)||!Array.isArray(db.patients)||!db.patients.length)return db;
+let pad=n=>String(n).padStart(2,"0"),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,now=new Date(),t0=iso(now),nm=now.getHours()*60+now.getMinutes(),
+BH=new Set(["2026-12-25","2026-12-28","2027-01-01","2027-04-02","2027-04-05","2027-05-03","2027-05-31","2027-08-30","2027-12-27","2027-12-28"]),
+slots=[];for(let m=510;m<750;m+=10)slots.push(m);let am=slots.length;for(let m=840;m<1050;m+=10)slots.push(m);
+let tm=m=>`${pad(Math.floor(m/60))}:${pad(m%60)}`,mm=t=>{let[h,x]=String(t).split(":").map(Number);return h*60+x},
+R=["Blood pressure check","Results discussion","New problem","Cough","Back pain","Low mood","Rash","Annual review","Joint pain","Medication review","Sore throat","Headache","Abdominal pain","Asthma review","Diabetes review"],
+cnt={},add=[],id=0;db.appts.forEach(a=>{if(a.status==="Cancelled")return;let k=a.date+"|"+a.clinician;cnt[k]=(cnt[k]||0)+1});
+for(let o=0;o<=7;o++){let d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+o),ds=iso(d),wd=d.getDay();if(wd===0||wd===6||BH.has(ds))continue;
+Fe.forEach((c,ci)=>{let nurse=c.role==="Practice nurse",cap=nurse?slots.length/2:slots.length;if((cnt[ds+"|"+c.name]||0)>=cap*.45)return;
+let busy=new Set(db.appts.filter(a=>a.date===ds&&a.clinician===c.name&&a.status!=="Cancelled").flatMap(a=>{let s=mm(a.time),r=[];for(let x=0;x<(a.mins||10);x+=10)r.push(s+x);return r})),
+seed=0;for(let ch of ds+c.name)seed=(seed*31+ch.charCodeAt(0))>>>0;let rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+for(let i=0;i<slots.length;){let two=(nurse||rnd()<.12)&&i+1<slots.length&&(i<am)===(i+1<am),n=two?2:1,m=slots[i];if(busy.has(m)||two&&busy.has(slots[i+1])){i++;continue}
+if(rnd()<.8){let past=ds===t0&&m+n*10<=nm,st=ds<t0||past?(rnd()<.94?"Done":"DNA"):"Booked",ty,mo="Face to face";
+if(nurse)ty=["Procedure","Health check","Review"][Math.floor(rnd()*3)];else{let r=rnd();ty=r<.15?"Urgent same-day":r<.35?"Review":r<.37&&c.role==="GP"?"Home visit":"Routine";mo=ty==="Home visit"?"Home visit":rnd()<.3?"Telephone":"Face to face"}
+add.push({id:"atop"+ds.replace(/-/g,"")+ci+"_"+(id++),pid:db.patients[Math.floor(rnd()*db.patients.length)].id,clinician:c.name,date:ds,time:tm(m),mins:n*10,type:ty,status:st,reason:R[Math.floor(rnd()*R.length)],arrivedAt:null,mode:mo})}
+i+=n}})}
+return add.length?{...db,appts:[...db.appts,...add]}:db}catch(x){try{console.warn("ngApTop failed",x)}catch(y){}return db}}
+function ngDetailL(db){return ngApTop(ng2WW(ngLife(ngDetail(db))))}
 function ngLife(db){if(!db||!db.patients||db.ngLife1)return db;try{
 db=ngDetail(db,!0);
 var T=xe(),OLD=["Dr M. Patel (previous practice)","Dr H. Lowe (previous practice)","Dr E. Grant (previous practice)"],HV="Health visitor (previous practice)",HOS=["Fictional General Hospital","Testshire Royal Infirmary (fictional)","Demoland University Hospital (fictional)"],seq=0;
