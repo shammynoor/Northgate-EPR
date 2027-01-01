@@ -80,10 +80,12 @@
   async function sample(prompt, opts) {
     opts = opts || {};
     var onText = typeof opts.onText === "function" ? opts.onText : function () {};
-    // Always ask the proxy for the larger reply allowance. The model is Haiku either way;
-    // with the small "quick" allowance, long record summaries could use up the whole
-    // allowance before any text came back, leaving an empty answer.
-    var tier = "default";
+    // The app sets an effort level only for the ambient scribe; that maps to the proxy's
+    // "scribe" tier. Everything else uses "default" (Haiku with the larger reply
+    // allowance): with the small "quick" allowance, long record summaries could use up
+    // the whole allowance before any text came back, leaving an empty answer.
+    // The proxy decides the actual model for each tier.
+    var tier = opts.effort ? "scribe" : "default";
     var pass = stored() || (await askPasscode(false));
     if (!pass) throw fail("Live AI needs the demo passcode.", "unavailable");
 
@@ -110,7 +112,7 @@
     // Read the Claude streaming reply (server-sent events) and pass the growing text on.
     var reader = res.body.getReader();
     var dec = new TextDecoder();
-    var buf = "", text = "", stop = "";
+    var buf = "", text = "", stop = "", model = "";
     for (;;) {
       var r = await reader.read();
       if (r.done) buf += "\n\n";
@@ -123,7 +125,9 @@
         if (!data || data === "[DONE]") continue;
         var ev;
         try { ev = JSON.parse(data); } catch (e) { continue; }
-        if (ev.type === "content_block_delta" && ev.delta && typeof ev.delta.text === "string") {
+        if (ev.type === "message_start" && ev.message) {
+          model = String(ev.message.model || "");
+        } else if (ev.type === "content_block_delta" && ev.delta && typeof ev.delta.text === "string") {
           text += ev.delta.text;
           try { onText({ text: text }); } catch (e) {}
         } else if (ev.type === "message_delta" && ev.delta && ev.delta.stop_reason) {
@@ -142,7 +146,7 @@
         "empty"
       );
     }
-    return { text: text, truncated: stop === "max_tokens" };
+    return { text: text, truncated: stop === "max_tokens", modelApplied: model };
   }
 
   window.claude = {
