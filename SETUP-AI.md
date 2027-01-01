@@ -1,3 +1,17 @@
+# Alternative: Supabase instead of Cloudflare
+
+`supabase/functions/lumen-ai/index.ts` does the same job as the Cloudflare Worker. Use one or the other. It always uses Claude Haiku at high effort.
+
+1. In a separate Supabase project, open **Edge Functions** and choose **Deploy a new function > Via Editor**. Name it `lumen-ai`, replace the sample code with the whole of `index.ts`, and deploy.
+2. Turn **off** JWT verification in the function's settings. The function checks the demo passcode itself.
+3. Under **Edge Functions > Secrets**, add `ANTHROPIC_API_KEY` and `DEMO_PASSCODE`.
+4. Open `https://<project-ref>.supabase.co/functions/v1/lumen-ai`. It should show `"ok":true`, `"keySet":true` and `"passcodeSet":true`.
+5. Put that address in `config.js` as `proxyUrl`.
+
+The rest of this page covers the Cloudflare Worker.
+
+---
+
 # Turning on live AI for the GitHub copy
 
 Inside Claude, Lumen Sandbox gets its AI from Claude itself. The GitHub Pages copy can't do that, so it sends AI requests to a small proxy that you run. The proxy holds your Anthropic API key, so the key never appears in the public web page. Viewers enter a demo passcode before they can use AI.
