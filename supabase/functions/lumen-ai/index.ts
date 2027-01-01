@@ -97,7 +97,6 @@ Deno.serve(async (request: Request): Promise<Response> => {
         stream: true,
         messages: [{ role: "user", content: prompt }],
       }),
-      signal: request.signal,
     });
   } catch {
     return reply(502, { error: "The AI service couldn't reach Claude. Try again." });
